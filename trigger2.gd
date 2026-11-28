@@ -28,4 +28,4 @@ func _on_body_entered(body):
 	body.set_physics_process(true)
 	Global.can_break_rock = true
 	body.current_snow_cd_time = 15
-	await cutscene.show_text("Hard as rock snowballs unlocked.")
+	await cutscene.show_text("Your Snowballs can now break rocks.")

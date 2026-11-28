@@ -29,3 +29,4 @@ func _on_body_entered(body):
 	body.auto_throw_snowballs = true
 	Global.phase += 1
 	await cutscene.show_text_until_input("press E to toggle autofire", "Throw")
+	await cutscene.show_text("You sense the gods presence on the right path.")

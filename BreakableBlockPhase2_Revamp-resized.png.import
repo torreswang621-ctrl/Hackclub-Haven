@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ctw3vw5xtxyhi"
-path="res://.godot/imported/BreakableBlock_StonePhase2_Redo.png-1294cb74d818ffb447b5bb36ebecde10.ctex"
+uid="uid://rmauueejn0vd"
+path="res://.godot/imported/BreakableBlockPhase2_Revamp-resized.png-7c5255375db6b870812b0146afc57ebd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://BreakableBlock_StonePhase2_Redo.png"
-dest_files=["res://.godot/imported/BreakableBlock_StonePhase2_Redo.png-1294cb74d818ffb447b5bb36ebecde10.ctex"]
+source_file="res://BreakableBlockPhase2_Revamp-resized.png"
+dest_files=["res://.godot/imported/BreakableBlockPhase2_Revamp-resized.png-7c5255375db6b870812b0146afc57ebd.ctex"]
 
 [params]
 

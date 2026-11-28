@@ -35,7 +35,7 @@ func _ready():
 		can_throw_snowballs = true
 		Global.can_break_rock = true
 		current_snow_cd_time = 15
-		await cutscene.show_text("Hard as rock snowballs unlocked.")
+		await cutscene.show_text("Your Snowballs can now break rocks.")
 	elif Global.phase == 4:
 		var player = get_tree().current_scene.get_node("Player")
 		var destination = get_tree().current_scene.get_node("CutsceneTrigger3/CutsceneArea3")
@@ -45,6 +45,7 @@ func _ready():
 		auto_throw_snowballs = true
 		await get_tree().process_frame
 		await cutscene.show_text_until_input("press E to toggle autofire", "Throw")
+		await cutscene.show_text("You sense the gods presence on the right path.")
 	elif Global.phase == 10:
 		pass
 	elif Global.phase == 20:
@@ -57,6 +58,7 @@ func _ready():
 		player.global_position = destination.global_position
 		can_throw_snowballs = true
 		Global.can_break_rock = true
+		auto_throw_snowballs = true
 		await cutscene.show_text("You sense a dark presence on your right in the cave.")
 	else:
 		get_tree().change_scene_to_file("res://mainmenu.tscn")
@@ -89,10 +91,10 @@ func _physics_process(delta: float) -> void:
 		if(currently_throwing):
 			if snowball_cd <= 0:
 				throw_ball(throwdirection)
-				snowball_cd = 5
+				snowball_cd = 10
 			
 	else:
-		if Input.is_action_just_pressed("Throw") and snowball_cd == 0 and can_throw_snowballs == true:
+		if Input.is_action_just_pressed("Throw") and snowball_cd <= 0 and can_throw_snowballs == true:
 			throw_ball(throwdirection)
 			snowball_cd = current_snow_cd_time
 	if not is_on_floor():
