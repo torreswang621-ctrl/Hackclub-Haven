@@ -14,7 +14,7 @@ var first_dialogue = []
 var offer = true
 
 func _ready():
-	if Global.phase == 40:
+	if Global.phase == 10:
 		first_dialogue = [
 			"How have you been freed?",
 			"You need to go back where you came from and be resealed.",

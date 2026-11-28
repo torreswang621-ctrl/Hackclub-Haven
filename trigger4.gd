@@ -1,7 +1,6 @@
 
 extends Area2D
 
-
 @onready var cutscene = $"../Cutscene"
 
 func _ready():
@@ -15,4 +14,4 @@ func _on_body_entered(body):
 	if Global.phase > 4:
 		return
 
-	get_tree().change_scene_to_file("res://closing.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://closing.tscn")

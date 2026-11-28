@@ -1,22 +1,30 @@
-
 extends Control
 
 @onready var back_button = $BackButton
+
 @onready var buttons = [
 	$PlayButton,
 	$PlayButton2,
 	$PlayButton3,
-	$PlayButton4
+	$PlayButton4,
+	$PlayButton10,
+	$PlayButton20,
+	$PlayButton30,
+	$PlayButton40,
 ]
+
+# Phase each button represents, in the same order as `buttons`
+const PHASES = [1, 2, 3, 4, 10, 20, 30, 40]
 
 func _ready():
 	back_button.pressed.connect(_on_back_pressed)
+
 	for i in range(buttons.size()):
-		var phase = i + 1
+		var phase: int = PHASES[i]
 		var button = buttons[i]
 
 		# Disable phases that haven't been unlocked
-		button.disabled = phase > Global.maxphase
+		button.disabled = not (phase in Global.phases_visited)
 
 		# Connect each button to its own phase
 		button.pressed.connect(start_game.bind(phase))
@@ -25,7 +33,7 @@ func _on_back_pressed():
 	get_tree().change_scene_to_file("res://mainmenu.tscn")
 
 func start_game(phase: int):
-	if phase > Global.maxphase:
+	if not (phase in Global.phases_visited):
 		return
 
 	Global.phase = phase

@@ -40,9 +40,9 @@ stretch_mode = 6
 custom_minimum_size = Vector2(250, 65)
 layout_mode = 0
 offset_left = 100.0
-offset_top = 100.0
+offset_top = 150.0
 offset_right = 450.0
-offset_bottom = 200.0
+offset_bottom = 250.0
 theme_override_fonts/font = ExtResource("3_o8256")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
@@ -55,9 +55,9 @@ The Adventure Begins"
 custom_minimum_size = Vector2(250, 65)
 layout_mode = 0
 offset_left = 500.0
-offset_top = 100.0
+offset_top = 150.0
 offset_right = 850.0
-offset_bottom = 200.0
+offset_bottom = 250.0
 theme_override_fonts/font = ExtResource("3_o8256")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
@@ -70,9 +70,9 @@ The Chained God"
 custom_minimum_size = Vector2(250, 65)
 layout_mode = 0
 offset_left = 900.0
-offset_top = 100.0
+offset_top = 150.0
 offset_right = 1250.0
-offset_bottom = 200.0
+offset_bottom = 250.0
 theme_override_fonts/font = ExtResource("3_o8256")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
@@ -85,9 +85,9 @@ Into the Cave"
 custom_minimum_size = Vector2(250, 65)
 layout_mode = 0
 offset_left = 1300.0
-offset_top = 100.0
+offset_top = 150.0
 offset_right = 1650.0
-offset_bottom = 200.0
+offset_bottom = 250.0
 theme_override_fonts/font = ExtResource("3_o8256")
 theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
@@ -95,6 +95,62 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
 text = "Scene 4:
 The Free God"
+
+[node name="PlayButton10" type="Button" parent="." unique_id=745238051]
+custom_minimum_size = Vector2(250, 65)
+layout_mode = 0
+offset_left = 100.0
+offset_top = 350.0
+offset_right = 450.0
+offset_bottom = 450.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
+text = "Path of Power"
+
+[node name="PlayButton20" type="Button" parent="." unique_id=1922550363]
+custom_minimum_size = Vector2(250, 65)
+layout_mode = 0
+offset_left = 500.0
+offset_top = 350.0
+offset_right = 850.0
+offset_bottom = 450.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
+text = "Path of Speed"
+
+[node name="PlayButton30" type="Button" parent="." unique_id=544878861]
+custom_minimum_size = Vector2(250, 65)
+layout_mode = 0
+offset_left = 900.0
+offset_top = 350.0
+offset_right = 1250.0
+offset_bottom = 450.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
+text = "Path of Jump"
+
+[node name="PlayButton40" type="Button" parent="." unique_id=1181116565]
+custom_minimum_size = Vector2(250, 65)
+layout_mode = 0
+offset_left = 1300.0
+offset_top = 350.0
+offset_right = 1650.0
+offset_bottom = 450.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
+text = "Path of Neutrality"
 
 [node name="BackButton" type="Button" parent="." unique_id=111323704]
 custom_minimum_size = Vector2(125, 65)
@@ -109,3 +165,27 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
 text = "Back"
+
+[node name="Label" type="Label" parent="." unique_id=30496992]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 32.0
+offset_right = 1282.0
+offset_bottom = 135.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 50
+text = "Part 1: The Snow God"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=959456906]
+layout_mode = 0
+offset_left = 474.0
+offset_top = 257.0
+offset_right = 1282.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 50
+text = "Part 2: The Dark One"
+horizontal_alignment = 1
+vertical_alignment = 1

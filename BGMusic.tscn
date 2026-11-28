@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://c3ke30hqqga32"]
 
 [ext_resource type="AudioStream" uid="uid://jkc6u67bhhg5" path="res://New_Project (1).wav" id="1_8w7t4"]
+[ext_resource type="AudioStream" uid="uid://b2g2o43lxiga1" path="res://New_Project (2).wav" id="1_auuaj"]
 [ext_resource type="Script" uid="uid://bs3gvd5oy5vb1" path="res://bg_music.gd" id="2_auuaj"]
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer" unique_id=1681997296]
-stream = ExtResource("1_8w7t4")
 autoplay = true
 script = ExtResource("2_auuaj")
+music_1 = ExtResource("1_auuaj")
+music_2 = ExtResource("1_8w7t4")
