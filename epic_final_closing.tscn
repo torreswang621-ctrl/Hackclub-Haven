@@ -4,16 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://ckfsnyh8vd8xj" path="res://_Cutscene1_BG.png" id="3_gn28k"]
 [ext_resource type="FontFile" uid="uid://cmxtw6aueourj" path="res://MedievalSharp-Book.ttf" id="4_egcmo"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jrg4k"]
-bg_color = Color(0.1254902, 0, 0.40392157, 1)
-border_color = Color(0.78039217, 1, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_28h8o"]
-bg_color = Color(0, 0.18039216, 0.7176471, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwc4k"]
-bg_color = Color(0, 0.16862746, 0.8980392, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtjka"]
 bg_color = Color(0.1254902, 0, 0.40392157, 1)
 border_color = Color(0.78039217, 1, 1, 1)
@@ -76,20 +66,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
-
-[node name="SkipButton" type="Button" parent="." unique_id=860255234]
-custom_minimum_size = Vector2(250, 65)
-layout_mode = 0
-offset_left = 1495.0
-offset_top = 27.0
-offset_right = 1745.0
-offset_bottom = 92.0
-theme_override_fonts/font = ExtResource("4_egcmo")
-theme_override_font_sizes/font_size = 40
-theme_override_styles/normal = SubResource("StyleBoxFlat_jrg4k")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_28h8o")
-theme_override_styles/hover = SubResource("StyleBoxFlat_xwc4k")
-text = "Skip"
 
 [node name="Button1" type="Button" parent="." unique_id=1822485715]
 custom_minimum_size = Vector2(250, 65)

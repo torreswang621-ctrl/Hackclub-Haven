@@ -5,23 +5,23 @@ extends Control
 @onready var dialogue_box = $DialogueBox
 @onready var dialogue_text = $DialogueBox/DialogueText
 @onready var screen_fade = $ScreenFade
-@onready var skip_button = $SkipButton
 @onready var button_1 = $Button1
 @onready var button_2 = $Button2
 @onready var button_3 = $Button3
 @onready var button_4 = $Button4
 @export var opening_image_1: Texture2D
 var first_dialogue = []
+var offer = true
 
 func _ready():
 	if Global.phase == 40:
-		[
+		first_dialogue = [
 			"How have you been freed?",
 			"You need to go back where you came from and be resealed.",
 			"You don't deserve this mountain."
 		]
 	else:
-		[
+		first_dialogue = [
 			"Thank you for waking me up from my sleep.",
 			"Wait, I sense a disturbance in this world.",
 			"Is the snow god freed?",
@@ -33,14 +33,10 @@ func _ready():
 	dialogue_box.modulate.a = 0.0
 	screen_fade.color = Color.BLACK
 	screen_fade.show()
-	skip_button.pressed.connect(_on_skip_pressed)
 	button_1.pressed.connect(_on_button1_pressed)
 	button_2.pressed.connect(_on_button2_pressed)
-	skip_button.hide()
 	button_1.hide()
 	button_2.hide()
-	button_3.hide()
-	button_4.hide()
 	await play_opening()
 
 func play_opening():
@@ -58,12 +54,15 @@ func play_opening():
 		button_1.show()
 		button_2.show()
 func play_part_two():
-	skip_button.show()
 	button_1.hide()
 	button_2.hide()
 	for line in first_dialogue:
 		await show_dialogue(line)
 	await fade_dialogue(0.0, 0.5)
+	if offer == true:
+		sealing()
+	else:
+		death()
 	end_scene()
 
 func show_dialogue(message: String):
@@ -85,26 +84,27 @@ func fade_dialogue(target: float, duration: float):
 	
 func end_scene():
 	await fade_screen(1.0, 1.5)
-	get_tree().change_scene_to_file("res://main.tscn")
+	get_tree().change_scene_to_file("res://mainmenu.tscn")
 
-func _on_skip_pressed():
-	end_scene()
 func _on_button1_pressed():
+	offer = true
 	first_dialogue = [
-		"Very well, your wish will be granted.",
-		"You will have my full godly powers until the end of time.",
-		"You are now the guardian of this mountain.",
-		"I wish you luck."
+		"Very well, let's seal the god together.",
+		"Thank you."
 	]
 	play_part_two()
 
 func _on_button2_pressed():
+	offer = false
 	first_dialogue = [
-		"Very well, your wish will be granted.",
-		"You shall be given speed unlike any mortal being before you.",
-		"I believe you will do great things in this mountain.",
-		"Farewell for now traveler. I wish you luck."
+		"If you don't help me, then I shall do it myself.",
+		"Goodbye, young traveler."
 	]
 	play_part_two()
 func sealing():
-	pass
+	print("sealing")
+	end_scene()
+func death():
+	print("death")
+	sealing()
+	
