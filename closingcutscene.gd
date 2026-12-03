@@ -14,6 +14,7 @@ extends Control
 var first_dialogue = []
 
 func _ready():
+	Global.phase = 5
 	first_dialogue = [
 		"At last I am back to my full power.",
 		"For saving me, I shall grant you one wish.",

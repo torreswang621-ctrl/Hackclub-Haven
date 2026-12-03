@@ -37,4 +37,7 @@ func start_game(phase: int):
 		return
 
 	Global.phase = phase
-	get_tree().change_scene_to_file("res://Game.tscn")
+	if phase == 5:
+		get_tree().change_scene_to_file("res://closing.tscn")
+	else:
+		get_tree().change_scene_to_file("res://Game.tscn")

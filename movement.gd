@@ -1,8 +1,8 @@
 extends CharacterBody2D
 var current_snow_cd_time = 5
 var snowball_cd = 0
-const SPEED = 300.0
-const JUMP_VELOCITY = -500.0
+var SPEED = 300.0
+var JUMP_VELOCITY = -500.0
 @onready var _animated_sprite = $AnimatedSprite2D
 var _current_anim := ""
 var BallScene = preload("res://ball.tscn")
@@ -47,11 +47,22 @@ func _ready():
 		await cutscene.show_text_until_input("press E to toggle autofire", "Throw")
 		await cutscene.show_text("You sense the gods presence on the right path.")
 	elif Global.phase == 10:
-		pass
+		var player = get_tree().current_scene.get_node("Player")
+		var destination = get_tree().current_scene.get_node("CutsceneTrigger4/CutsceneArea4")
+		player.global_position = destination.global_position
+		await cutscene.show_text("You sense a dark presence on your right in the cave.")
 	elif Global.phase == 20:
-		pass
+		var player = get_tree().current_scene.get_node("Player")
+		var destination = get_tree().current_scene.get_node("CutsceneTrigger4/CutsceneArea4")
+		player.global_position = destination.global_position
+		SPEED = 750.0
+		await cutscene.show_text("You sense a dark presence on your left, a new path has been opened.")
 	elif Global.phase == 30:
-		pass
+		var player = get_tree().current_scene.get_node("Player")
+		var destination = get_tree().current_scene.get_node("CutsceneTrigger4/CutsceneArea4")
+		player.global_position = destination.global_position
+		JUMP_VELOCITY = -750.0
+		await cutscene.show_text("You sense a dark presence where you first entered the mountain.")
 	elif Global.phase == 40:
 		var player = get_tree().current_scene.get_node("Player")
 		var destination = get_tree().current_scene.get_node("CutsceneTrigger4/CutsceneArea4")
