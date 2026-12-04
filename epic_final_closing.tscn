@@ -56,7 +56,6 @@ grow_vertical = 2
 theme_override_fonts/font = ExtResource("4_egcmo")
 theme_override_font_sizes/font_size = 40
 text = "TestText"
-autowrap_mode = 2
 
 [node name="ScreenFade" type="ColorRect" parent="." unique_id=148292477]
 layout_mode = 1

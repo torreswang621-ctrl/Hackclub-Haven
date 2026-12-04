@@ -166,6 +166,20 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
 text = "Path of Neutrality"
 
+[node name="PlayButton99" type="Button" parent="." unique_id=1692476956]
+custom_minimum_size = Vector2(250, 65)
+layout_mode = 0
+offset_left = 500.0
+offset_top = 630.0
+offset_right = 850.0
+offset_bottom = 730.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
+text = "???"
+
 [node name="BackButton" type="Button" parent="." unique_id=111323704]
 custom_minimum_size = Vector2(125, 65)
 layout_mode = 0

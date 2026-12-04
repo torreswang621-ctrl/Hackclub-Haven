@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxwyungqokf7k"
-path="res://.godot/imported/Ice_Pillar.png-b3d48817f72f0dd5aec149fb52456015.ctex"
+uid="uid://bv6f5fallt8o6"
+path="res://.godot/imported/Divine_Entity_3.png-adfdfa64721f9bda7a97e34b4ba67611.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Ice_Pillar.png"
-dest_files=["res://.godot/imported/Ice_Pillar.png-b3d48817f72f0dd5aec149fb52456015.ctex"]
+source_file="res://Divine_Entity_3.png"
+dest_files=["res://.godot/imported/Divine_Entity_3.png-adfdfa64721f9bda7a97e34b4ba67611.ctex"]
 
 [params]
 

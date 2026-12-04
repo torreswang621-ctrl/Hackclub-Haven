@@ -11,6 +11,4 @@ func _ready():
 func _on_body_entered(body):
 	if not body.is_in_group("player"):
 		return
-
-
-	get_tree().change_scene_to_file("res://epic_final_closing.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://epic_final_closing.tscn")

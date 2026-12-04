@@ -10,6 +10,7 @@ var can_throw_snowballs := false
 var throwdirection = 1;
 var auto_throw_snowballs := false
 var currently_throwing := false
+var is_god := false
 
 @onready var cutscene = $"../Cutscene"
 func _ready():
@@ -49,8 +50,13 @@ func _ready():
 	elif Global.phase == 10:
 		var player = get_tree().current_scene.get_node("Player")
 		var destination = get_tree().current_scene.get_node("CutsceneTrigger4/CutsceneArea4")
+		can_throw_snowballs = true
+		Global.can_break_rock = true
+		auto_throw_snowballs = true
+		is_god = true
 		player.global_position = destination.global_position
-		await cutscene.show_text("You sense a dark presence on your right in the cave.")
+		await cutscene.show_text("You feel freedom to explore the world.")
+		await cutscene.show_text("Midair Jump unlocked.")
 	elif Global.phase == 20:
 		var player = get_tree().current_scene.get_node("Player")
 		var destination = get_tree().current_scene.get_node("CutsceneTrigger4/CutsceneArea4")
@@ -78,9 +84,10 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-		_play_anim("idlejump")
+	if Input.is_action_just_pressed("Jump"):
+		if is_on_floor() or is_god:
+			velocity.y = JUMP_VELOCITY
+			_play_anim("idlejump")
 
 	# Get the input direction and handle the movement/deceleration.
 	# As good practice, you should replace UI actions with custom gameplay actions.
@@ -108,22 +115,32 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("Throw") and snowball_cd <= 0 and can_throw_snowballs == true:
 			throw_ball(throwdirection)
 			snowball_cd = current_snow_cd_time
-	if not is_on_floor():
+	if is_god:
 		if direction != 0:
-			_play_anim("jump")
-
-	elif direction != 0:
-		_play_anim("walk")
+			if direction == 1:
+				_play_anim("god_right")
+			else:
+				_play_anim("god_left")
+		else:
+			_play_anim("god_idle")
+		
 	else:
-		if _current_anim == "sit" or _current_anim == "stand":
-			if _current_anim == "sit" and Input.is_action_just_pressed("Taunt"):
-				_play_anim("stand")
+		if not is_on_floor():
+			if direction != 0:
+				_play_anim("jump")
+
+		elif direction != 0:
+			_play_anim("walk")
+		else:
+			if _current_anim == "sit" or _current_anim == "stand":
+				if _current_anim == "sit" and Input.is_action_just_pressed("Taunt"):
+					_play_anim("stand")
+				elif Input.is_action_just_pressed("Grab"):
+					_play_anim("sit")
 			elif Input.is_action_just_pressed("Grab"):
 				_play_anim("sit")
-		elif Input.is_action_just_pressed("Grab"):
-			_play_anim("sit")
-		else:
-			_play_anim("idle")
+			else:
+				_play_anim("idle")
 	if snowball_cd > 0:
 		snowball_cd -= 1
 	

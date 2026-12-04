@@ -7,8 +7,6 @@ extends Control
 @onready var screen_fade = $ScreenFade
 @onready var button_1 = $Button1
 @onready var button_2 = $Button2
-@onready var button_3 = $Button3
-@onready var button_4 = $Button4
 @export var opening_image_1: Texture2D
 var first_dialogue = []
 var offer = true

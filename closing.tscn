@@ -105,7 +105,6 @@ theme_override_font_sizes/font_size = 30
 theme_override_styles/normal = SubResource("StyleBoxFlat_jswh6")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_e03se")
 theme_override_styles/hover = SubResource("StyleBoxFlat_u6652")
-disabled = true
 text = "Power"
 
 [node name="Button2" type="Button" parent="." unique_id=1790964938]
