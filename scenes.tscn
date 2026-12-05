@@ -180,6 +180,20 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
 theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
 text = "???"
 
+[node name="PlayButton999" type="Button" parent="." unique_id=734301248]
+custom_minimum_size = Vector2(250, 65)
+layout_mode = 0
+offset_left = 900.0
+offset_top = 630.0
+offset_right = 1250.0
+offset_bottom = 730.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_68yc8")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gndl6")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jb7fm")
+text = "Journeying yet again"
+
 [node name="BackButton" type="Button" parent="." unique_id=111323704]
 custom_minimum_size = Vector2(125, 65)
 layout_mode = 0
@@ -215,5 +229,17 @@ offset_bottom = 440.0
 theme_override_fonts/font = ExtResource("3_o8256")
 theme_override_font_sizes/font_size = 50
 text = "Part 2: The Dark One"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="." unique_id=1137539875]
+layout_mode = 0
+offset_left = 483.0
+offset_top = 522.0
+offset_right = 1291.0
+offset_bottom = 625.0
+theme_override_fonts/font = ExtResource("3_o8256")
+theme_override_font_sizes/font_size = 50
+text = "Bonus Scenes"
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -13,10 +13,11 @@ extends Control
 	$PlayButton30,
 	$PlayButton40,
 	$PlayButton99,
+	$PlayButton999,
 ]
 
 # Phase each button represents, in the same order as `buttons`
-const PHASES = [1, 2, 3, 4, 5, 10, 20, 30, 40, 99]
+const PHASES = [1, 2, 3, 4, 5, 10, 20, 30, 40, 99, 999]
 
 func _ready():
 	back_button.pressed.connect(_on_back_pressed)
@@ -41,5 +42,9 @@ func start_game(phase: int):
 	Global.phase = phase
 	if phase == 5:
 		get_tree().change_scene_to_file("res://closing.tscn")
+	elif phase == 99:
+		get_tree().change_scene_to_file("res://secret.tscn")
+	elif phase == 999:
+		get_tree().change_scene_to_file("res://secret2.tscn")
 	else:
 		get_tree().change_scene_to_file("res://main.tscn")

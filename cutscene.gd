@@ -35,13 +35,13 @@ func _ready():
 	screen_fade.show()
 	screen_fade.modulate.a = 1.0 # Start fully black!
 	
-	# Wait for 2 frames ("2 ticks")
+	
 	await get_tree().process_frame
 	await get_tree().process_frame
 	
 	# Fade away to transparent (0.0) over 1 second. 
 	# (You can adjust the "1.0" duration to make the fade faster or slower)
-	fade_screen(0.0, 1.0) 
+	await fade_screen(0.0, 1.0) 
 	# --- CHANGES END HERE ---
 
 
@@ -138,14 +138,26 @@ func show_text_until_input(message: String, input_action: StringName = &"ui_acce
 
 	await fade_dialogue(1.0, 0.5)
 
+	var tree = get_tree()
+
+	if tree == null:
+		return
+
 	while not Input.is_action_just_pressed(input_action):
-		await get_tree().process_frame
+		if not is_inside_tree():
+			return
+
+		await tree.process_frame
+
+	if not is_inside_tree():
+		return
 
 	await fade_dialogue(0.0, 0.5)
-
 	dialogue_box.hide()
 	
 func show_text(message: String):
+	if dialogue_box.visible:
+		return
 	dialogue_box.show()
 	dialogue_text.visible = true
 

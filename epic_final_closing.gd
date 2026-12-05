@@ -1,6 +1,17 @@
 
 extends Control
 
+@onready var backgrounds: Array[Texture2D] = [
+	preload("res://_Bgs/talk.png"),
+	preload("res://_Bgs/end.png"),
+	preload("res://_Bgs/kill1.png"),
+	preload("res://_Bgs/kill2.png"),
+	preload("res://_Bgs/seal1.png"),
+	preload("res://_Bgs/seal2.png"),
+	preload("res://_Bgs/seal3.png"),
+	preload("res://_Bgs/wake1.png"),
+	preload("res://_Bgs/wake2.png"),
+]
 @onready var background = $Background
 @onready var dialogue_box = $DialogueBox
 @onready var dialogue_text = $DialogueBox/DialogueText
@@ -10,6 +21,7 @@ extends Control
 @export var opening_image_1: Texture2D
 var first_dialogue = []
 var offer = true
+var current_index: int = 0
 
 func _ready():
 	if Global.phase == 10:
@@ -38,8 +50,12 @@ func _ready():
 	await play_opening()
 
 func play_opening():
-	background.texture = opening_image_1
-	await fade_screen(0.0, 1.5)
+	await set_background(7)
+	await get_tree().create_timer(2.0).timeout
+	await set_background(8)
+	await get_tree().create_timer(2.0).timeout
+	await set_background(0)
+	await get_tree().create_timer(2.0).timeout
 	dialogue_box.show()
 
 	for line in first_dialogue:
@@ -58,9 +74,9 @@ func play_part_two():
 		await show_dialogue(line)
 	await fade_dialogue(0.0, 0.5)
 	if offer == true:
-		sealing()
+		await sealing()
 	else:
-		death()
+		await death()
 	end_scene()
 
 func show_dialogue(message: String):
@@ -82,6 +98,17 @@ func fade_dialogue(target: float, duration: float):
 	
 func end_scene():
 	await fade_screen(1.0, 1.5)
+	await set_background(1)
+	first_dialogue = [
+		"And so the mountain returned to its old state.",
+		"The dark god rests at peace once more.",
+		"The snow god sealed once more.",
+		"Waiting... For another traveller... to bounce back."
+	]
+	for line in first_dialogue:
+		await show_dialogue(line)
+	await fade_dialogue(0.0, 0.5)
+	await fade_screen(1.0, 1.0)
 	get_tree().change_scene_to_file("res://mainmenu.tscn")
 
 func _on_button1_pressed():
@@ -100,9 +127,29 @@ func _on_button2_pressed():
 	]
 	play_part_two()
 func sealing():
-	print("sealing")
-	end_scene()
+	await set_background(4)
+	await get_tree().create_timer(2.0).timeout
+	await set_background(5)
+	await get_tree().create_timer(2.0).timeout
+	await set_background(6)
+	await get_tree().create_timer(2.0).timeout
+	await end_scene()
 func death():
-	print("death")
-	sealing()
-	
+	await set_background(2)
+	await get_tree().create_timer(2.0).timeout
+	await set_background(3)
+	await get_tree().create_timer(2.0).timeout
+
+	await sealing()
+
+func set_background(index: int) -> void:
+	if index < 0 or index >= backgrounds.size():
+		return
+
+	await fade_screen(1.0, 0.5)
+
+	current_index = index
+	background.texture = backgrounds[index]
+
+	await get_tree().process_frame
+	await fade_screen(0.0, 0.5)
