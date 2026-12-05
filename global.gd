@@ -2,7 +2,7 @@ extends Node
 var phase = 0
 var can_break_rock = false
 var _last_phase: int = -999  # sentinel, won't match a real phase
-var phases_visited: Array[int] = [1, 2, 3, 4, 5, 10, 20, 30, 40]
+var phases_visited: Array[int] = []
 func _process(_delta):
 	if phase != _last_phase:
 		_last_phase = phase

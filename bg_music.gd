@@ -12,7 +12,7 @@ func _ready():
 
 func play_next():
 	if current_track == 0:
-		if Global.phase < 10:
+		if Global.phase < 10 or Global.phase > 50:
 			stream = music_1
 			volume_db = 12.04   # 4x linear gain
 			current_track = 1
